@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Asher Lee | CS + Finance at NYU · Portfolio</title>
-<meta name="description" content="Asher Lee: CS (CAS) + Finance (Stern) at NYU, focused on software engineering and product management in games. Product Management Intern at Supercell, incoming Product Management Intern at Nintendo, and 30K+ content creator.">
-<meta property="og:title" content="Asher Lee | CS + Finance at NYU">
-<meta property="og:description" content="CS (CAS) + Finance (Stern) at NYU, focused on software engineering and product management in games. Explore the arena: experience cards, project chests, and a 60-second bug-squashing mini-game.">
+<title>Asher Lee | Finance + AI at NYU Stern · Portfolio</title>
+<meta name="description" content="Asher Lee: Business at NYU Stern (Finance + AI, Computing &amp; Data Science), focused on software engineering and product management in games. Product Management Intern at Supercell, incoming Product Management Intern at Nintendo, and 30K+ content creator.">
+<meta property="og:title" content="Asher Lee | Finance + AI at NYU Stern">
+<meta property="og:description" content="Business at NYU Stern (Finance + AI, Computing &amp; Data Science), focused on software engineering and product management in games. Explore the arena: experience cards, project chests, and a 60-second bug-squashing mini-game.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://asher-lee.com/">
 <meta property="og:image" content="https://asher-lee.com/og-image.png">
@@ -364,45 +364,76 @@ html:not(.rm) .road .tbadge{transition:background-color .3s, color .3s}
    PROJECTS: chest slots
    ===================================================================== */
 .chests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5)}
-.slot{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:var(--s5);transition:transform .2s var(--ease-out)}
+/* a chest slot: a lit stage with the chest on it, then the details, then an Open button */
+.slot{position:relative;display:flex;flex-direction:column;padding:0;overflow:clip;overflow-clip-margin:14px;transition:transform .2s var(--ease-out);
+  background:linear-gradient(180deg,#22458f,#17306a);--glow:rgba(190,215,255,.35);--pill:linear-gradient(180deg,#e6edf6,#94a3b8)}
 .slot:has(.card-open:focus-visible){outline:3px solid var(--gold);outline-offset:4px}
-.slot .chest{margin:var(--s1) 0 var(--s5) var(--s1)}
+.slot[data-tier="legendary"]{--glow:rgba(255,160,235,.55);--pill:linear-gradient(90deg,#5fd8ff,#ff8fe6 50%,#ffd84d)}
+.slot[data-tier="magical"]{--glow:rgba(185,100,255,.6);--pill:linear-gradient(180deg,#c77dff,#7a22c9)}
+.slot[data-tier="gold"]{--glow:rgba(255,200,60,.5);--pill:linear-gradient(180deg,#ffd84d,#e09400)}
+.slot[data-tier="silver"]{--glow:rgba(190,215,255,.4);--pill:linear-gradient(180deg,#b9c6d8,#6f7e96)}
+.slot-stage{position:relative;display:grid;place-items:center;height:200px;overflow:hidden;border-bottom:3px solid var(--ink);
+  background:radial-gradient(55% 60% at 50% 60%, var(--glow), transparent 72%), linear-gradient(180deg,#0e1f4f,#1b3a80)}
+.slot-stage::before{content:"";position:absolute;left:50%;bottom:46px;width:190px;height:36px;margin-left:-95px;border-radius:50%;
+  background:radial-gradient(closest-side, rgba(255,255,255,.16), rgba(255,255,255,0))}
+.slot-rays{position:absolute;left:50%;top:56%;width:440px;height:440px;margin:-220px 0 0 -220px;border-radius:50%;pointer-events:none;
+  background:repeating-conic-gradient(rgba(255,255,255,.08) 0 8deg, transparent 8deg 22deg);
+  -webkit-mask:radial-gradient(circle,#000 4%,transparent 62%);mask:radial-gradient(circle,#000 4%,transparent 62%)}
+.slot .chest{width:136px;margin-top:-30px}
+.tier-pill{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:2;white-space:nowrap;padding:1px var(--s4) 4px;border-radius:999px;
+  border:3px solid var(--ink);background:var(--pill);box-shadow:0 3px 0 var(--ink);
+  font-family:var(--display);font-size:15px;letter-spacing:.02em;color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill}
+.slot-body{display:flex;flex-direction:column;align-items:flex-start;flex:1;padding:var(--s4) var(--s5) var(--s5)}
 .slot .tier{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .slot h3{--sw:4px;font-size:24px;line-height:1.1;margin:var(--s1) 0 var(--s2)}
 .slot .pitch{font-size:15px;line-height:1.5;color:var(--soft)}
-.slot .stack{margin:var(--s3) 0 var(--s5);font-size:13px;font-weight:800;color:#9fd0ff;line-height:1.45}
-.slot .status{margin-top:auto}
-/* the featured chest gets a wide slot: chest left, details right */
-.slot:first-child{grid-column:1 / -1;display:grid;grid-template-columns:auto 1fr;column-gap:var(--s6);align-content:center;
-  background:linear-gradient(180deg,#2b55ad,#1b3a80)}
-.slot:first-child > *{grid-column:2}
-.slot:first-child .chest{grid-column:1;grid-row:1 / span 6;align-self:center;margin:0 var(--s4);scale:1.35}
+.slot .stack{margin:var(--s3) 0 0;font-size:13px;font-weight:800;color:#9fd0ff;line-height:1.45}
+.slot-foot{margin-top:auto;padding-top:var(--s4);width:100%;display:flex;align-items:center;justify-content:space-between;gap:var(--s3)}
+.open-cta{flex:none;padding:3px var(--s4) 5px;border-radius:var(--r1);border:3px solid var(--ink);
+  background:linear-gradient(180deg,#86ea6f,#2fa84a);box-shadow:inset 0 3px 0 rgba(255,255,255,.4), 0 4px 0 var(--ink);
+  font-family:var(--display);font-size:17px;letter-spacing:.02em;color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;transition:transform .16s var(--ease-out), filter .2s}
+.slot:active .open-cta{transform:translateY(2px) scale(.97)}
+/* the featured chest gets a wide slot: stage on the left, details on the right */
+.slot:first-child{grid-column:1 / -1;flex-direction:row}
+.slot:first-child .slot-stage{flex:0 0 min(40%,400px);height:auto;min-height:260px;border-bottom:0;border-right:3px solid var(--ink)}
+.slot:first-child .chest{width:180px;margin-top:-34px}
+.slot:first-child .slot-stage::before{width:240px;margin-left:-120px;bottom:62px}
+.slot:first-child .tier-pill{bottom:18px;font-size:17px}
+.slot:first-child .slot-body{justify-content:center;padding:var(--s6)}
 .slot:first-child h3{font-size:clamp(26px,2.8vw,34px)}
 .slot:first-child .pitch{font-size:16px}
-.slot:first-child .status{justify-self:start}
+.slot:first-child .slot-foot{margin-top:0;padding-top:var(--s5);justify-content:flex-start;gap:var(--s4)}
 
-.chest{--c1:#c98a4b;--c2:#8a5426;--band:#5c3a17;position:relative;flex:none;width:100px;height:88px}
-.chest .rays{display:none;position:absolute;left:50%;top:50%;width:240px;height:240px;margin:-120px 0 0 -120px;border-radius:50%;opacity:0;pointer-events:none;
+/* ---------- the chest art (one SVG per tier; lid, lock and light are separate parts) ---------- */
+.chest{position:relative;flex:none;width:120px;aspect-ratio:120 / 112}
+.chest-svg{position:relative;display:block;width:100%;height:100%;overflow:visible}
+.t-magical .chest-svg{filter:drop-shadow(0 0 12px rgba(190,110,255,.6))}
+.t-legendary .chest-svg{filter:drop-shadow(0 0 14px rgba(255,170,240,.6))}
+.c-shadow{fill:rgba(0,0,0,.4)}
+.c-mouth{fill:#24102e;opacity:0}
+.c-glow,.c-beam{opacity:0}
+.c-lid{transform-box:view-box;transform-origin:60px 58px;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.c-lock{transition:opacity .15s}
+.c-spark{fill:#fff}
+.c-spark path{transform-box:fill-box;transform-origin:center}
+.chest.opened .c-lid{transform:translateY(-9px) rotate(-5deg) scale(1,.55)}
+.chest.opened .c-lock{opacity:0}
+.chest.opened .c-mouth{opacity:1}
+.chest.opened .c-glow{opacity:1;transition:opacity .25s .05s}
+.chest.opened .c-beam{opacity:.8;transition:opacity .35s .05s}
+.chest .rays{display:none;position:absolute;left:50%;top:45%;width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;opacity:0;pointer-events:none;
   background:repeating-conic-gradient(rgba(255,240,170,.85) 0 8deg, transparent 8deg 22deg);-webkit-mask:radial-gradient(circle,#000 10%,transparent 65%);mask:radial-gradient(circle,#000 10%,transparent 65%)}
-.chest .base{position:absolute;left:0;right:0;bottom:0;height:52px;border:3px solid var(--ink);border-radius:6px 6px 12px 12px;background:linear-gradient(180deg,var(--c1),var(--c2));box-shadow:inset 0 -6px 0 rgba(0,0,0,.2)}
-.chest .base::before,.chest .base::after,.chest .lid::before,.chest .lid::after{content:"";position:absolute;top:-3px;bottom:-3px;width:12px;background:var(--band);border-left:3px solid var(--ink);border-right:3px solid var(--ink)}
-.chest .base::before,.chest .lid::before{left:12px}
-.chest .base::after,.chest .lid::after{right:12px}
-.chest .lid::before,.chest .lid::after{border-radius:8px 8px 0 0}
-.chest .lid{position:absolute;left:-2px;right:-2px;top:0;height:42px;border:3px solid var(--ink);border-radius:50px 50px 6px 6px;z-index:2;
-  background:linear-gradient(180deg,var(--c1),var(--c2));box-shadow:inset 0 4px 0 rgba(255,255,255,.3);transform-origin:50% 100%;transition:transform .3s cubic-bezier(.2,1.6,.4,1)}
-.chest .lock{position:absolute;left:50%;top:31px;width:22px;height:24px;margin-left:-11px;border:3px solid var(--ink);border-radius:6px;background:linear-gradient(180deg,#ffe46b,#d99500);z-index:3}
-.chest .lock::after{content:"";position:absolute;left:50%;top:6px;width:5px;height:8px;margin-left:-2.5px;background:var(--ink);border-radius:3px}
-.t-silver{--c1:#e8eef6;--c2:#94a3b8;--band:#4a5568}
-.t-gold{--c1:#ffe46b;--c2:#e09400;--band:#8a4e00}
-.t-magical{--c1:#d58cff;--c2:#7a22c9;--band:#3b0f6b}
-.t-legendary{--c1:#9ff7ff;--c2:#5a7bff;--band:#c040b0}
-.t-legendary .lid,.t-legendary .base{background:linear-gradient(135deg,#9ff7ff,#ffa6f0,#fff59a,#a6ffb5)}
-.t-locked{--c1:#5f6c8a;--c2:#3a435c;--band:#232a3d}
-.t-locked .lock{background:linear-gradient(180deg,#c0c8d8,#7a849a)}
 .chest.opening .rays{display:block}
-.chest.opened .lid{transform:translateY(-16px) rotate(-18deg)}
-.chest.opened .lock{opacity:0}
+html:not(.rm) .slot-rays{animation:spinSlow 50s linear infinite}
+@keyframes spinSlow{to{transform:rotate(1turn)}}
+html:not(.rm) .c-spark path{animation:twinkle 2.4s ease-in-out infinite}
+html:not(.rm) .c-spark path:nth-child(2){animation-delay:.8s}
+html:not(.rm) .c-spark path:nth-child(3){animation-delay:1.6s}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.55)}50%{opacity:1;transform:scale(1)}}
+@media (hover:hover) and (pointer:fine){
+  .slot:hover .open-cta{filter:brightness(1.08)}
+  html:not(.rm) .slot:hover .slot-rays{animation-duration:12s}
+}
 .status{display:inline-block;white-space:nowrap;padding:3px var(--s3);border-radius:999px;border:2px solid var(--ink);font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;line-height:1.4}
 .status.live{background:#45e07a;color:var(--ink)}
 .status.dev{background:var(--gold);color:var(--ink)}
@@ -624,7 +655,7 @@ kbd{font-family:var(--body);font-weight:900;font-size:12px;padding:1px 7px;borde
 .m-head{display:flex;gap:var(--s5);align-items:center;margin-bottom:var(--s5);padding-right:56px}
 .m-head .m-art{width:88px;flex:none;aspect-ratio:1/1;border-radius:var(--r1);border:3px solid var(--ink);display:grid;place-items:center;background:radial-gradient(circle at 50% 35%, var(--a1), var(--a2) 80%)}
 .m-head .m-art svg{width:56%;height:56%;color:#fff}
-.m-head .chest{scale:.78;margin:8px -6px -6px -8px}
+.m-head .chest{width:104px;margin:-6px -4px -4px -6px}
 .m-head .chest .rays{display:none}
 .m-kicker{display:block;font-size:12px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
 .m-head h2{--sw:5px;font-size:clamp(24px,4.5vw,30px);line-height:1.1;margin:var(--s1) 0 var(--s2)}
@@ -830,10 +861,10 @@ html:not(.rm) .river::before{animation:flow 3.5s linear infinite}
 @keyframes flow{to{background-position:140px 0}}
 html:not(.rm) .sparks i{animation:spark var(--t,6s) var(--d,0s) linear infinite}
 @keyframes spark{0%{opacity:0;transform:translateY(0)}15%{opacity:.9}100%{opacity:0;transform:translateY(-260px) translateX(var(--x,20px))}}
-html:not(.rm) .slot:not(:hover) .chest:not(.opened):not(.opening):not(.t-locked){animation:attn 9s ease-in-out 3s infinite}
-html:not(.rm) .slot:nth-child(2) .chest{animation-delay:5.2s}
-html:not(.rm) .slot:nth-child(3) .chest{animation-delay:7.4s}
-html:not(.rm) .slot:nth-child(4) .chest{animation-delay:9.6s}
+html:not(.rm) .slot:not(:hover) .chest:not(.opened):not(.opening):not(.t-locked) .chest-svg{animation:attn 9s ease-in-out 3s infinite}
+html:not(.rm) .slot:nth-child(2) .chest-svg{animation-delay:5.2s}
+html:not(.rm) .slot:nth-child(3) .chest-svg{animation-delay:7.4s}
+html:not(.rm) .slot:nth-child(4) .chest-svg{animation-delay:9.6s}
 @keyframes attn{0%,7%,100%{transform:none}1.5%{transform:translateY(-6px) rotate(-5deg)}3.5%{transform:translateY(-2px) rotate(4deg)}5.5%{transform:rotate(-2deg)}}
 @media (hover:hover) and (pointer:fine){html:not(.rm) .slot:hover .chest:not(.opening){animation:wiggle .5s ease-in-out}}
 @keyframes wiggle{25%{transform:rotate(-5deg)}50%{transform:rotate(4deg)}75%{transform:rotate(-2deg)}}
@@ -919,15 +950,21 @@ html:not(.js) body{padding-bottom:0}
   .filters{overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1 * var(--s1))}
   .filters::-webkit-scrollbar{display:none}
   .deck{--cols:2;gap:var(--s6) var(--s4)}
-  /* projects: one column, chest beside the text */
+  /* projects: one column, chest stage beside the text */
   .chests{grid-template-columns:1fr;gap:var(--s4)}
-  .slot,.slot:first-child{grid-column:auto;display:grid;grid-template-columns:76px 1fr;column-gap:var(--s4);align-items:start;padding:var(--s4) var(--s5) var(--s4) var(--s4)}
-  .slot > *{grid-column:2}
-  .slot .chest,.slot:first-child .chest{grid-column:1;grid-row:1 / span 6;align-self:center;margin:0 0 0 -12px;scale:.72}
-  .slot h3,.slot:first-child h3{font-size:21px;margin:2px 0 var(--s1)}
-  .slot .pitch,.slot:first-child .pitch{font-size:14px}
-  .slot .stack{margin:var(--s2) 0 var(--s3);font-size:12px}
-  .slot .status{justify-self:start}
+  .slot,.slot:first-child{grid-column:auto;flex-direction:row}
+  .slot-stage,.slot:first-child .slot-stage{flex:0 0 116px;height:auto;min-height:0;border-bottom:0;border-right:3px solid var(--ink)}
+  .slot-stage::before,.slot:first-child .slot-stage::before{width:96px;height:22px;margin-left:-48px;bottom:40px}
+  .slot .chest,.slot:first-child .chest{width:88px;margin-top:-26px}
+  .slot-rays{width:300px;height:300px;margin:-150px 0 0 -150px;top:45%}
+  .tier-pill,.slot:first-child .tier-pill{bottom:10px;font-size:11.5px;padding:0 var(--s2) 2px;border-width:2.5px;-webkit-text-stroke:2.5px var(--ink)}
+  .slot-body,.slot:first-child .slot-body{padding:var(--s3) var(--s4) var(--s4);justify-content:flex-start}
+  .slot h3,.slot:first-child h3{font-size:20px;margin:2px 0 var(--s1)}
+  .slot .pitch,.slot:first-child .pitch{font-size:14px;line-height:1.45}
+  .slot .stack{margin-top:var(--s2);font-size:12px}
+  .slot-foot,.slot:first-child .slot-foot{margin-top:auto;padding-top:var(--s3);justify-content:space-between}
+  .open-cta{font-size:15px;padding:1px var(--s3) 3px}
+  .status{font-size:11px}
   .arsenal{grid-template-columns:1fr;gap:var(--s3)}
   .skill{padding:var(--s4) var(--s5)}
   /* contact */
@@ -986,6 +1023,7 @@ html:not(.js) body{padding-bottom:0}
 
 <!-- SVG symbols -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs><linearGradient id="ch-legendary-body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9f6ff"/><stop offset=".35" stop-color="#ffb3f2"/><stop offset=".65" stop-color="#fff3a0"/><stop offset="1" stop-color="#9dffc0"/></linearGradient><linearGradient id="ch-legendary-trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a3fd1"/><stop offset="1" stop-color="#4a1784"/></linearGradient><linearGradient id="ch-magical-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d79bff"/><stop offset="1" stop-color="#7224c4"/></linearGradient><linearGradient id="ch-magical-trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe066"/><stop offset="1" stop-color="#d18a00"/></linearGradient><linearGradient id="ch-gold-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe680"/><stop offset="1" stop-color="#e8a000"/></linearGradient><linearGradient id="ch-gold-trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8622a"/><stop offset="1" stop-color="#6b3a12"/></linearGradient><linearGradient id="ch-silver-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f6fb"/><stop offset="1" stop-color="#9aa9bf"/></linearGradient><linearGradient id="ch-silver-trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b6880"/><stop offset="1" stop-color="#333d52"/></linearGradient><linearGradient id="ch-locked-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7b87a3"/><stop offset="1" stop-color="#454f69"/></linearGradient><linearGradient id="ch-locked-trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4259"/><stop offset="1" stop-color="#232a3d"/></linearGradient><linearGradient id="ch-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6c2"/><stop offset=".45" stop-color="#ffd447"/><stop offset="1" stop-color="#c98200"/></linearGradient><radialGradient id="ch-light" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fffbe0"/><stop offset=".45" stop-color="#ffe680" stop-opacity=".9"/><stop offset="1" stop-color="#ffd447" stop-opacity="0"/></radialGradient><linearGradient id="ch-beam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff6c2" stop-opacity=".95"/><stop offset="1" stop-color="#fff6c2" stop-opacity="0"/></linearGradient><clipPath id="ch-lidclip"><path d="M12 58V43Q12 17 60 15Q108 17 108 43V58Z"/></clipPath><clipPath id="ch-baseclip"><path d="M16 56H104V90Q104 100 94 100H26Q16 100 16 90Z"/></clipPath></defs>
   <defs>
     <symbol id="i-crown" viewBox="0 0 24 22"><path d="M2 7l5 4.5L12 3l5 8.5L22 7l-2.2 12.5H4.2z"/></symbol>
     <symbol id="i-tower" viewBox="0 0 80 112">
@@ -1092,7 +1130,7 @@ html:not(.js) body{padding-bottom:0}
   <div class="wrap">
     <a class="who" href="#home" data-go="home" aria-label="Asher Lee, go to the arena">
       <span class="lvl" aria-hidden="true">A</span>
-      <span><b>Asher Lee</b> <small>CS + Finance · NYU</small></span>
+      <span><b>Asher Lee</b> <small>Finance + AI · NYU Stern</small></span>
     </a>
     <div class="hud-right">
       <a class="btn btn-outline btn-sm" href="resume.pdf" target="_blank" rel="noopener">Résumé</a>
@@ -1134,8 +1172,8 @@ html:not(.js) body{padding-bottom:0}
     <div class="home-copy">
       <span class="ribbon" style="--d:0s">Asher Lee</span>
       <h1 id="heroTitle" style="--d:0s">Welcome to the <span class="gold">Arena</span></h1>
-      <p class="hero-sub" style="--d:.08s">Finance &amp; Computer Science at NYU Stern<br>Product Management Intern at Supercell, Incoming Product Management Intern at Nintendo, 30K+ Content Creator</p>
-      <p class="sub-short">Finance &amp; Computer Science at NYU Stern<br>PM Intern at Supercell, Incoming PM Intern at Nintendo, 30K+ Content Creator</p>
+      <p class="hero-sub" style="--d:.08s">Business at NYU Stern · Finance + AI, Computing &amp; Data Science<br>Product Management Intern at Supercell, Incoming Product Management Intern at Nintendo, 30K+ Content Creator</p>
+      <p class="sub-short">Finance + AI at NYU Stern<br>PM Intern at Supercell, Incoming PM Intern at Nintendo, 30K+ Content Creator</p>
       <div class="chips" style="--d:.14s">
         <span class="chip focus"><b>Recruiting for</b><span>Software Engineering · Product Management, in games</span></span>
         <span class="chip next"><b>Next up</b><span>Nintendo, Kyoto · Dec 2026</span></span>
@@ -1161,7 +1199,7 @@ html:not(.js) body{padding-bottom:0}
                 </picture>
                 <span class="mono" aria-hidden="true">A</span>
               </span>
-              <span class="pcard-name"><b>Asher Lee</b><small>CS (CAS) + Finance (Stern)</small></span>
+              <span class="pcard-name"><b>Asher Lee</b><small>NYU Stern · Finance + AI</small></span>
               <span class="pc-role">Engineering · Product · Gaming</span>
             </span>
           </span>
@@ -1198,8 +1236,8 @@ html:not(.js) body{padding-bottom:0}
       <div class="pane" id="pPlayer">
 <article class="about panel">
         <h3>The player</h3>
-        <p class="lead">I'm a CS + Finance student at NYU focused on <strong>software engineering</strong> and <strong>product management</strong> in games. I work on Clash Royale at Supercell, I'm joining Nintendo in Kyoto this winter, and I run a 30K+ gaming channel.</p>
-        <p>I double-major in Computer Science (CAS) and Finance (Stern), with a minor in Web Programming and Applications.</p>
+        <p class="lead">I'm a business student at NYU Stern focused on <strong>software engineering</strong> and <strong>product management</strong> in games. I work on Clash Royale at Supercell, I'm joining Nintendo in Kyoto this winter, and I run a 30K+ gaming channel.</p>
+        <p>I study Business at NYU Stern with a double concentration in Finance and AI, Computing, and Data Science, plus a minor in Web Programming and Applications.</p>
         <p>Before NYU, I captained the South Korean National Fencing Team, winning silver at the 2019 Hong Kong International Regional Circuit. During ~21 months of military service as a Social Service Agent Squad Leader, I grew my YouTube channel to 30K+ subscribers and earned partnerships with YouTube and Supercell.</p>
         <p>At Supercell I was a Software Engineer Intern (Dec 2025 – Oct 2026) and I'm now a Product Management Intern (Nov 2026 – present). This winter, from Dec 2026 to Jan 2027, I'll be a Product Management Intern at Nintendo in Kyoto.</p>
         <p>Fun Fact: My personal best in Clash Royale is #1 in the world.</p>
@@ -1219,7 +1257,7 @@ html:not(.js) body{padding-bottom:0}
           <ol class="road-list">
 <li class="node"><span class="tbadge" aria-hidden="true"><svg><use href="#i-trophy"/></svg></span><div class="rcard panel"><span class="yr">2019</span><h3>Silver medal</h3><p>2nd place at the Hong Kong International Regional Circuit in fencing.</p></div></li>
         <li class="node"><span class="tbadge" aria-hidden="true"><svg><use href="#i-trophy"/></svg></span><div class="rcard panel"><span class="yr">2019 – 2021</span><h3>National Team Captain</h3><p>Captained the South Korean National Fencing Team.</p></div></li>
-        <li class="node"><span class="tbadge" aria-hidden="true"><svg><use href="#i-trophy"/></svg></span><div class="rcard panel"><span class="yr">2022</span><h3>Entered NYU</h3><p>Double major in CS (CAS) + Finance (Stern).</p></div></li>
+        <li class="node"><span class="tbadge" aria-hidden="true"><svg><use href="#i-trophy"/></svg></span><div class="rcard panel"><span class="yr">2022</span><h3>Entered NYU</h3><p>Business at NYU Stern, concentrating in Finance and AI, Computing &amp; Data Science.</p></div></li>
         <li class="node"><span class="tbadge" aria-hidden="true"><svg><use href="#i-trophy"/></svg></span><div class="rcard panel"><span class="yr">~2024 – 2025</span><h3>Squad leader</h3><p>~21 months of mandatory service leading a Social Service Agent squad.</p></div></li>
         <li class="node"><span class="tbadge" aria-hidden="true"><svg><use href="#i-trophy"/></svg></span><div class="rcard panel"><span class="yr">2024</span><h3>30K+ subscribers</h3><p>Grew a mobile gaming channel during service and earned an official Super Content Creator partnership.</p></div></li>
         <li class="node"><span class="tbadge" aria-hidden="true"><svg><use href="#i-trophy"/></svg></span><div class="rcard panel"><span class="yr">Personal best</span><h3>#1 in the world</h3><p>Ranked #1 globally in Clash Royale.</p></div></li>
@@ -1348,13 +1386,13 @@ html:not(.js) body{padding-bottom:0}
           <li>Captained the South Korean National Fencing Team</li>
           <li>Silver medalist, 2019 Hong Kong International Regional Circuit</li></ul></div>
       </article>
-      <article style="--i:10" class="ccard r-champion tilt" data-cat="edu" data-cat-name="Education" data-rarity="Champion" data-type="Education" data-icon="cap" data-org="New York University · CAS + Stern">
+      <article style="--i:10" class="ccard r-champion tilt" data-cat="edu" data-cat-name="Education" data-rarity="Champion" data-type="Education" data-icon="cap" data-org="New York University · Stern School of Business">
         <span class="elixir drop" aria-hidden="true"><span>'22</span></span>
         <span class="art" aria-hidden="true"><svg><use href="#ic-cap"/></svg></span>
-        <div class="face"><h3><button class="card-open" type="button">NYU</button></h3><p class="role">B.A. Computer Science (CAS) + B.S. Finance (Stern)</p><p class="dates">2022 – 2028 (expected)</p></div>
+        <div class="face"><h3><button class="card-open" type="button">NYU</button></h3><p class="role">B.S. Business · Finance + AI</p><p class="dates">2022 – 2028 (expected)</p></div>
         <span class="rar">Champion</span>
         <div class="card-details"><ul>
-          <li>Double major in Computer Science (CAS) and Finance (Stern)</li>
+          <li>Double concentration in Finance and AI, Computing, and Data Science</li>
           <li>Minor in Web Programming and Applications</li>
           <li>4.0 / 4.0 GPA</li></ul></div>
       </article>
@@ -1373,24 +1411,112 @@ html:not(.js) body{padding-bottom:0}
       <div class="pane" id="pChests">
 <div class="chests" id="chestEl">
       <article style="--i:0" class="slot panel" data-tier="legendary" data-tier-name="Legendary Chest" data-when="Dec 2025 – Present">
-        <div class="chest t-legendary" aria-hidden="true"><span class="rays"></span><span class="base"></span><span class="lid"></span><span class="lock"></span></div>
+        <div class="slot-stage" aria-hidden="true">
+          <span class="slot-rays"></span>
+          <div class="chest t-legendary"><span class="rays"></span>
+        <svg class="chest-svg" viewBox="0 0 120 112" aria-hidden="true">
+          <ellipse class="c-shadow" cx="60" cy="104" rx="46" ry="7"/>
+          <path class="c-beam" d="M24 56 L4 -40 L116 -40 L96 56 Z" fill="url(#ch-beam)"/>
+          <g class="c-base">
+            <path d="M16 56H104V90Q104 100 94 100H26Q16 100 16 90Z" fill="url(#ch-legendary-body)"/>
+            <g clip-path="url(#ch-baseclip)">
+              <rect x="10" y="86" width="100" height="16" fill="rgba(10,15,36,.22)"/>
+              <rect x="20" y="60" width="80" height="4" rx="2" fill="rgba(255,255,255,.35)"/>
+              <rect x="28" y="50" width="14" height="56" fill="url(#ch-legendary-trim)" stroke="#0a0f24" stroke-width="3"/>
+              <rect x="78" y="50" width="14" height="56" fill="url(#ch-legendary-trim)" stroke="#0a0f24" stroke-width="3"/>
+              <path d="M10 82H24V104H10Z" fill="url(#ch-legendary-trim)" stroke="#0a0f24" stroke-width="3"/>
+              <path d="M96 82H110V104H96Z" fill="url(#ch-legendary-trim)" stroke="#0a0f24" stroke-width="3"/>
+            </g>
+            <path d="M16 56H104V90Q104 100 94 100H26Q16 100 16 90Z" fill="none" stroke="#0a0f24" stroke-width="4" stroke-linejoin="round"/>
+            <g fill="rgba(255,255,255,.75)"><circle cx="35" cy="70" r="2.2"/><circle cx="35" cy="90" r="2.2"/><circle cx="85" cy="70" r="2.2"/><circle cx="85" cy="90" r="2.2"/></g>
+          </g>
+          <ellipse class="c-mouth" cx="60" cy="57" rx="43" ry="7"/>
+          <ellipse class="c-glow" cx="60" cy="52" rx="46" ry="22" fill="url(#ch-light)"/>
+          <g class="c-lid">
+            <path d="M12 58V43Q12 17 60 15Q108 17 108 43V58Z" fill="url(#ch-legendary-body)"/>
+            <g clip-path="url(#ch-lidclip)">
+              <rect x="28" y="8" width="14" height="54" fill="url(#ch-legendary-trim)" stroke="#0a0f24" stroke-width="3"/>
+              <rect x="78" y="8" width="14" height="54" fill="url(#ch-legendary-trim)" stroke="#0a0f24" stroke-width="3"/>
+              <ellipse cx="46" cy="29" rx="24" ry="7" fill="rgba(255,255,255,.4)" transform="rotate(-10 46 29)"/>
+            </g>
+            <path d="M12 58V43Q12 17 60 15Q108 17 108 43V58Z" fill="none" stroke="#0a0f24" stroke-width="4" stroke-linejoin="round"/>
+            <rect x="9" y="51" width="102" height="11" rx="4.5" fill="url(#ch-legendary-trim)" stroke="#0a0f24" stroke-width="3.5"/>
+            <rect x="13" y="53" width="94" height="2.5" rx="1.2" fill="rgba(255,255,255,.35)"/>
+            <g class="c-lock">
+              <rect x="48" y="47" width="24" height="26" rx="7" fill="url(#ch-metal)" stroke="#0a0f24" stroke-width="3.5"/>
+              <circle cx="60" cy="57.5" r="3.4" fill="#0a0f24"/><rect x="58.4" y="58" width="3.2" height="8" rx="1.4" fill="#0a0f24"/>
+              <rect x="51.5" y="50" width="17" height="2.6" rx="1.3" fill="rgba(255,255,255,.6)"/>
+            </g>
+          </g>
+          <g class="c-spark"><path d="M14 18l2.2 5.8 5.8 2.2-5.8 2.2L14 34l-2.2-5.8L6 26l5.8-2.2z"/><path d="M106 6l1.6 4.2 4.2 1.6-4.2 1.6L106 18l-1.6-4.2-4.2-1.6 4.2-1.6z"/><path d="M110 70l1.3 3.4 3.4 1.3-3.4 1.3-1.3 3.4-1.3-3.4-3.4-1.3 3.4-1.3z"/></g>
+        </svg>
+          </div>
+          <span class="tier-pill">Legendary Chest</span>
+        </div>
+        <div class="slot-body">
+
         <p class="tier">Video gaming</p>
         <h3><button class="card-open" type="button">Clash Royale: C.H.A.O.S. Mode</button></h3>
         <p class="pitch">New game mode for a 662M-download mobile game</p>
         <p class="stack">C++ · JavaScript</p>
-        <span class="status dev">In development</span>
+          <div class="slot-foot"><span class="status dev">In development</span><span class="open-cta" aria-hidden="true">Open</span></div>
+        </div>
         <div class="card-details">
           <p class="m-desc">Real-time strategy mobile game with 662 million downloads. I built and tested new game modes as a Software Engineer Intern at Supercell (Dec 2025 – Oct 2026).</p>
           <ul><li>Developed C.H.A.O.S. mode using C++, building UI/UX features for new game modes</li><li>Beta-tested pre-release updates alongside Supercell developers, flagging balance issues and bugs</li></ul>
         </div>
       </article>
       <article style="--i:1" class="slot panel" data-tier="magical" data-tier-name="Magical Chest" data-when="Summer 2026">
-        <div class="chest t-magical" aria-hidden="true"><span class="rays"></span><span class="base"></span><span class="lid"></span><span class="lock"></span></div>
+        <div class="slot-stage" aria-hidden="true">
+          <span class="slot-rays"></span>
+          <div class="chest t-magical"><span class="rays"></span>
+        <svg class="chest-svg" viewBox="0 0 120 112" aria-hidden="true">
+          <ellipse class="c-shadow" cx="60" cy="104" rx="46" ry="7"/>
+          <path class="c-beam" d="M24 56 L4 -40 L116 -40 L96 56 Z" fill="url(#ch-beam)"/>
+          <g class="c-base">
+            <path d="M16 56H104V90Q104 100 94 100H26Q16 100 16 90Z" fill="url(#ch-magical-body)"/>
+            <g clip-path="url(#ch-baseclip)">
+              <rect x="10" y="86" width="100" height="16" fill="rgba(10,15,36,.22)"/>
+              <rect x="20" y="60" width="80" height="4" rx="2" fill="rgba(255,255,255,.35)"/>
+              <rect x="28" y="50" width="14" height="56" fill="url(#ch-magical-trim)" stroke="#0a0f24" stroke-width="3"/>
+              <rect x="78" y="50" width="14" height="56" fill="url(#ch-magical-trim)" stroke="#0a0f24" stroke-width="3"/>
+              <path d="M10 82H24V104H10Z" fill="url(#ch-magical-trim)" stroke="#0a0f24" stroke-width="3"/>
+              <path d="M96 82H110V104H96Z" fill="url(#ch-magical-trim)" stroke="#0a0f24" stroke-width="3"/>
+            </g>
+            <path d="M16 56H104V90Q104 100 94 100H26Q16 100 16 90Z" fill="none" stroke="#0a0f24" stroke-width="4" stroke-linejoin="round"/>
+            <g fill="rgba(255,255,255,.75)"><circle cx="35" cy="70" r="2.2"/><circle cx="35" cy="90" r="2.2"/><circle cx="85" cy="70" r="2.2"/><circle cx="85" cy="90" r="2.2"/></g>
+          </g>
+          <ellipse class="c-mouth" cx="60" cy="57" rx="43" ry="7"/>
+          <ellipse class="c-glow" cx="60" cy="52" rx="46" ry="22" fill="url(#ch-light)"/>
+          <g class="c-lid">
+            <path d="M12 58V43Q12 17 60 15Q108 17 108 43V58Z" fill="url(#ch-magical-body)"/>
+            <g clip-path="url(#ch-lidclip)">
+              <rect x="28" y="8" width="14" height="54" fill="url(#ch-magical-trim)" stroke="#0a0f24" stroke-width="3"/>
+              <rect x="78" y="8" width="14" height="54" fill="url(#ch-magical-trim)" stroke="#0a0f24" stroke-width="3"/>
+              <ellipse cx="46" cy="29" rx="24" ry="7" fill="rgba(255,255,255,.4)" transform="rotate(-10 46 29)"/>
+            </g>
+            <path d="M12 58V43Q12 17 60 15Q108 17 108 43V58Z" fill="none" stroke="#0a0f24" stroke-width="4" stroke-linejoin="round"/>
+            <rect x="9" y="51" width="102" height="11" rx="4.5" fill="url(#ch-magical-trim)" stroke="#0a0f24" stroke-width="3.5"/>
+            <rect x="13" y="53" width="94" height="2.5" rx="1.2" fill="rgba(255,255,255,.35)"/>
+            <g class="c-lock">
+              <rect x="48" y="47" width="24" height="26" rx="7" fill="url(#ch-metal)" stroke="#0a0f24" stroke-width="3.5"/>
+              <circle cx="60" cy="57.5" r="3.4" fill="#0a0f24"/><rect x="58.4" y="58" width="3.2" height="8" rx="1.4" fill="#0a0f24"/>
+              <rect x="51.5" y="50" width="17" height="2.6" rx="1.3" fill="rgba(255,255,255,.6)"/>
+            </g>
+          </g>
+          
+        </svg>
+          </div>
+          <span class="tier-pill">Magical Chest</span>
+        </div>
+        <div class="slot-body">
+
         <p class="tier">AI · Recruiting</p>
         <h3><button class="card-open" type="button">Sensei</button></h3>
         <p class="pitch">AI recruiting coach for business students</p>
         <p class="stack">React Native · Claude API · Supabase</p>
-        <span class="status dev">In development</span>
+          <div class="slot-foot"><span class="status dev">In development</span><span class="open-cta" aria-hidden="true">Open</span></div>
+        </div>
         <div class="card-details">
           <p class="m-desc">A personalized AI recruiting consultant for business students: part STAR-story coach, part mock interviewer, part live recruiting calendar. Think Duolingo meets Wall Street Prep, built for Stern students first.</p>
           <ul><li>Onboarding collects background, stories, and target track (IB · S&amp;T · Consulting · PM)</li><li>AI behavioral story builder with STAR format coaching and follow-up push-back</li><li>Live per-firm recruiting calendar with deadlines, app opens, and superday countdowns</li><li>XP, streaks, and locked module progression (Duolingo-style engagement)</li><li>Voice mock interviews; App Store release via Capacitor wrapper</li></ul>
@@ -1398,12 +1524,56 @@ html:not(.js) body{padding-bottom:0}
         </div>
       </article>
       <article style="--i:2" class="slot panel" data-tier="gold" data-tier-name="Golden Chest" data-when="Summer 2026">
-        <div class="chest t-gold" aria-hidden="true"><span class="rays"></span><span class="base"></span><span class="lid"></span><span class="lock"></span></div>
+        <div class="slot-stage" aria-hidden="true">
+          <span class="slot-rays"></span>
+          <div class="chest t-gold"><span class="rays"></span>
+        <svg class="chest-svg" viewBox="0 0 120 112" aria-hidden="true">
+          <ellipse class="c-shadow" cx="60" cy="104" rx="46" ry="7"/>
+          <path class="c-beam" d="M24 56 L4 -40 L116 -40 L96 56 Z" fill="url(#ch-beam)"/>
+          <g class="c-base">
+            <path d="M16 56H104V90Q104 100 94 100H26Q16 100 16 90Z" fill="url(#ch-gold-body)"/>
+            <g clip-path="url(#ch-baseclip)">
+              <rect x="10" y="86" width="100" height="16" fill="rgba(10,15,36,.22)"/>
+              <rect x="20" y="60" width="80" height="4" rx="2" fill="rgba(255,255,255,.35)"/>
+              <rect x="28" y="50" width="14" height="56" fill="url(#ch-gold-trim)" stroke="#0a0f24" stroke-width="3"/>
+              <rect x="78" y="50" width="14" height="56" fill="url(#ch-gold-trim)" stroke="#0a0f24" stroke-width="3"/>
+              <path d="M10 82H24V104H10Z" fill="url(#ch-gold-trim)" stroke="#0a0f24" stroke-width="3"/>
+              <path d="M96 82H110V104H96Z" fill="url(#ch-gold-trim)" stroke="#0a0f24" stroke-width="3"/>
+            </g>
+            <path d="M16 56H104V90Q104 100 94 100H26Q16 100 16 90Z" fill="none" stroke="#0a0f24" stroke-width="4" stroke-linejoin="round"/>
+            <g fill="rgba(255,255,255,.75)"><circle cx="35" cy="70" r="2.2"/><circle cx="35" cy="90" r="2.2"/><circle cx="85" cy="70" r="2.2"/><circle cx="85" cy="90" r="2.2"/></g>
+          </g>
+          <ellipse class="c-mouth" cx="60" cy="57" rx="43" ry="7"/>
+          <ellipse class="c-glow" cx="60" cy="52" rx="46" ry="22" fill="url(#ch-light)"/>
+          <g class="c-lid">
+            <path d="M12 58V43Q12 17 60 15Q108 17 108 43V58Z" fill="url(#ch-gold-body)"/>
+            <g clip-path="url(#ch-lidclip)">
+              <rect x="28" y="8" width="14" height="54" fill="url(#ch-gold-trim)" stroke="#0a0f24" stroke-width="3"/>
+              <rect x="78" y="8" width="14" height="54" fill="url(#ch-gold-trim)" stroke="#0a0f24" stroke-width="3"/>
+              <ellipse cx="46" cy="29" rx="24" ry="7" fill="rgba(255,255,255,.4)" transform="rotate(-10 46 29)"/>
+            </g>
+            <path d="M12 58V43Q12 17 60 15Q108 17 108 43V58Z" fill="none" stroke="#0a0f24" stroke-width="4" stroke-linejoin="round"/>
+            <rect x="9" y="51" width="102" height="11" rx="4.5" fill="url(#ch-gold-trim)" stroke="#0a0f24" stroke-width="3.5"/>
+            <rect x="13" y="53" width="94" height="2.5" rx="1.2" fill="rgba(255,255,255,.35)"/>
+            <g class="c-lock">
+              <rect x="48" y="47" width="24" height="26" rx="7" fill="url(#ch-metal)" stroke="#0a0f24" stroke-width="3.5"/>
+              <circle cx="60" cy="57.5" r="3.4" fill="#0a0f24"/><rect x="58.4" y="58" width="3.2" height="8" rx="1.4" fill="#0a0f24"/>
+              <rect x="51.5" y="50" width="17" height="2.6" rx="1.3" fill="rgba(255,255,255,.6)"/>
+            </g>
+          </g>
+          
+        </svg>
+          </div>
+          <span class="tier-pill">Golden Chest</span>
+        </div>
+        <div class="slot-body">
+
         <p class="tier">AI · Creator tools</p>
         <h3><button class="card-open" type="button">Creator Engine</button></h3>
         <p class="pitch">AI growth consultant for YouTube channels</p>
         <p class="stack">Next.js · YouTube API · Claude API</p>
-        <span class="status dev">In development</span>
+          <div class="slot-foot"><span class="status dev">In development</span><span class="open-cta" aria-hidden="true">Open</span></div>
+        </div>
         <div class="card-details">
           <p class="m-desc">An AI-powered YouTube channel growth consultant. Connects via the YouTube Data API, analyzes performance, and surfaces actionable insight modules across growth, retention, and content strategy.</p>
           <ul><li>YouTube Data API v3 integration: channel sync and full performance ingestion</li><li>AI insight engine: growth, retention, and content-strategy modules</li><li>Supabase backend with RLS; deployed on Vercel</li></ul>
@@ -1411,12 +1581,56 @@ html:not(.js) body{padding-bottom:0}
         </div>
       </article>
       <article style="--i:3" class="slot panel" data-tier="silver" data-tier-name="Silver Chest" data-when="2026">
-        <div class="chest t-silver" aria-hidden="true"><span class="rays"></span><span class="base"></span><span class="lid"></span><span class="lock"></span></div>
+        <div class="slot-stage" aria-hidden="true">
+          <span class="slot-rays"></span>
+          <div class="chest t-silver"><span class="rays"></span>
+        <svg class="chest-svg" viewBox="0 0 120 112" aria-hidden="true">
+          <ellipse class="c-shadow" cx="60" cy="104" rx="46" ry="7"/>
+          <path class="c-beam" d="M24 56 L4 -40 L116 -40 L96 56 Z" fill="url(#ch-beam)"/>
+          <g class="c-base">
+            <path d="M16 56H104V90Q104 100 94 100H26Q16 100 16 90Z" fill="url(#ch-silver-body)"/>
+            <g clip-path="url(#ch-baseclip)">
+              <rect x="10" y="86" width="100" height="16" fill="rgba(10,15,36,.22)"/>
+              <rect x="20" y="60" width="80" height="4" rx="2" fill="rgba(255,255,255,.35)"/>
+              <rect x="28" y="50" width="14" height="56" fill="url(#ch-silver-trim)" stroke="#0a0f24" stroke-width="3"/>
+              <rect x="78" y="50" width="14" height="56" fill="url(#ch-silver-trim)" stroke="#0a0f24" stroke-width="3"/>
+              <path d="M10 82H24V104H10Z" fill="url(#ch-silver-trim)" stroke="#0a0f24" stroke-width="3"/>
+              <path d="M96 82H110V104H96Z" fill="url(#ch-silver-trim)" stroke="#0a0f24" stroke-width="3"/>
+            </g>
+            <path d="M16 56H104V90Q104 100 94 100H26Q16 100 16 90Z" fill="none" stroke="#0a0f24" stroke-width="4" stroke-linejoin="round"/>
+            <g fill="rgba(255,255,255,.75)"><circle cx="35" cy="70" r="2.2"/><circle cx="35" cy="90" r="2.2"/><circle cx="85" cy="70" r="2.2"/><circle cx="85" cy="90" r="2.2"/></g>
+          </g>
+          <ellipse class="c-mouth" cx="60" cy="57" rx="43" ry="7"/>
+          <ellipse class="c-glow" cx="60" cy="52" rx="46" ry="22" fill="url(#ch-light)"/>
+          <g class="c-lid">
+            <path d="M12 58V43Q12 17 60 15Q108 17 108 43V58Z" fill="url(#ch-silver-body)"/>
+            <g clip-path="url(#ch-lidclip)">
+              <rect x="28" y="8" width="14" height="54" fill="url(#ch-silver-trim)" stroke="#0a0f24" stroke-width="3"/>
+              <rect x="78" y="8" width="14" height="54" fill="url(#ch-silver-trim)" stroke="#0a0f24" stroke-width="3"/>
+              <ellipse cx="46" cy="29" rx="24" ry="7" fill="rgba(255,255,255,.4)" transform="rotate(-10 46 29)"/>
+            </g>
+            <path d="M12 58V43Q12 17 60 15Q108 17 108 43V58Z" fill="none" stroke="#0a0f24" stroke-width="4" stroke-linejoin="round"/>
+            <rect x="9" y="51" width="102" height="11" rx="4.5" fill="url(#ch-silver-trim)" stroke="#0a0f24" stroke-width="3.5"/>
+            <rect x="13" y="53" width="94" height="2.5" rx="1.2" fill="rgba(255,255,255,.35)"/>
+            <g class="c-lock">
+              <rect x="48" y="47" width="24" height="26" rx="7" fill="url(#ch-metal)" stroke="#0a0f24" stroke-width="3.5"/>
+              <circle cx="60" cy="57.5" r="3.4" fill="#0a0f24"/><rect x="58.4" y="58" width="3.2" height="8" rx="1.4" fill="#0a0f24"/>
+              <rect x="51.5" y="50" width="17" height="2.6" rx="1.3" fill="rgba(255,255,255,.6)"/>
+            </g>
+          </g>
+          
+        </svg>
+          </div>
+          <span class="tier-pill">Silver Chest</span>
+        </div>
+        <div class="slot-body">
+
         <p class="tier">Web · Design</p>
         <h3><button class="card-open" type="button">Portfolio Arena</button></h3>
         <p class="pitch">This site, with sound, settings, and the Bug Bash mini-game</p>
         <p class="stack">HTML · CSS · JavaScript · Canvas</p>
-        <span class="status live">Live</span>
+          <div class="slot-foot"><span class="status live">Live</span><span class="open-cta" aria-hidden="true">Open</span></div>
+        </div>
         <div class="card-details">
           <img class="shot" src="og-image.png" alt="Preview of the Portfolio Arena site: a gold player card beside the title Asher Lee" width="1200" height="630" loading="lazy">
           <p class="m-desc">This site, rebuilt as an arena: a hand-built single page with collectible experience cards, chest-opening projects, and Bug Bash, a 60-second bug-squashing game set inside a live code editor.</p>
@@ -2277,7 +2491,7 @@ chestEl.addEventListener('click', e => {
     s._t.forEach(clearTimeout); delete s.dataset.busy;
     ch.classList.remove('opening'); ch.classList.add('opened');
     openModal(`
-      <div class="m-head"><div class="chest t-${d.tier} opened" aria-hidden="true"><span class="base"></span><span class="lid"></span><span class="lock"></span></div>
+      <div class="m-head"><div class="chest t-${d.tier} opened" aria-hidden="true">${$('.chest-svg', s).outerHTML}</div>
         <div><span class="m-kicker">${d.tierName} · ${$('.tier', s).textContent}</span><h2 id="mTitle">${btn.textContent}</h2>${$('.status', s).outerHTML}</div>
       </div>
       ${$('.card-details', s).innerHTML.replace(/<p class="stack-full">([\s\S]*?)<\/p>/, '')}
@@ -2574,8 +2788,8 @@ const CODE = [
   "",
   "const asher = {",
   "  name: 'Asher Lee',",
-  "  school: 'NYU',",
-  "  majors: ['CS (CAS)', 'Finance (Stern)'],",
+  "  school: 'NYU Stern',",
+  "  focus: ['Finance', 'AI & Data Science'],",
   "  minor: 'Web Programming',",
   "  gpa: 4.0,",
   "  speaks: ['KO', 'EN', 'JA'],",
