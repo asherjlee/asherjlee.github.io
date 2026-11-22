@@ -2909,7 +2909,7 @@ let W = 0, H = 0, DPR = 1, FS = 13.5, LH = 22, GUT = 46, MINI = 34, CW = 8, SC =
 let S = null, running = false, paused = false, inView = false, last = 0, animT = 0, hitstop = 0;
 let ptr = {x:0, y:0, on:false, kb:false, swat:0};
 let best = +store.get('bbBest') || 0;
-let pname = (store.get('bugbashName') || '').slice(0, 14);
+let pname = '';   // the name box always starts empty; nothing is pre-filled
 const keys = {};
 const ov = id => $('#' + id);
 const OVS = ['bbStart', 'bbPause', 'bbEnd', 'bbTour', 'bbBoard'];
@@ -3377,14 +3377,15 @@ function loop(now){
 
 /* ---------- flow: start, countdown, pause, end ---------- */
 const nameIn = $('#bbName');
-nameIn.value = pname;
+nameIn.value = '';
+store.del('bugbashName');   // clear any name an older version saved in this browser
 function renderBest(){ $('#bbBestStart').textContent = best ? `Your best: ${best.toLocaleString()}` : 'No score yet. Set the bar.'; }
 renderBest();
 let cdT = [];
 function stopCountdown(){ cdT.forEach(clearTimeout); cdT = []; $('#bbCount').hidden = true; }
 function begin(){
   stopCountdown();
-  pname = nameIn.value.replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 14); nameIn.value = pname; store.set('bugbashName', pname);
+  pname = nameIn.value.replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 14); nameIn.value = pname;
   Snd.ensure(); Snd.music('game');
   S = newState(); hudCache = {}; running = false; paused = false;
   show(null); $('#bbCount').hidden = false;
