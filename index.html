@@ -724,6 +724,13 @@ kbd{font-family:var(--body);font-weight:900;font-size:12px;padding:1px 7px;borde
 .show-gate #gate{position:fixed;inset:0;z-index:200;display:grid;place-items:center;overflow:hidden;background:#000;
   -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;transition:opacity .4s var(--ease-out)}
 #gate.lift{opacity:0;pointer-events:none}
+/* the hand-off: the site opens out of the CRT screen. The app sits above the gate,
+   clipped to the screen's rounded rectangle, and the clip grows to the full window. */
+.app.portal{position:relative;z-index:300;background:var(--bg)}
+.app.portal::after{content:"";position:fixed;inset:0;z-index:400;pointer-events:none;
+  background:repeating-linear-gradient(0deg, rgba(0,0,0,.28) 0 1px, transparent 1px 3px), radial-gradient(ellipse at 50% 50%, transparent 50%, rgba(4,8,28,.7) 100%);
+  animation:portalScan .75s var(--ease-out) .1s both}
+@keyframes portalScan{to{opacity:0}}
 
 /* ---------- the room ---------- */
 #gate .g-room{position:absolute;inset:0;pointer-events:none;
@@ -732,7 +739,6 @@ kbd{font-family:var(--body);font-weight:900;font-size:12px;padding:1px 7px;borde
   background:linear-gradient(180deg, transparent, rgba(30,50,110,.35)), repeating-linear-gradient(90deg, rgba(255,255,255,.03) 0 1px, transparent 1px 64px)}
 #gate .g-world{position:relative;display:flex;flex-direction:column;align-items:center;margin-top:-4vh;transform-origin:50% 50%}
 /* during the dive the world is one GPU layer that only scales; its soft shadow (expensive to repaint at 4x) is dropped */
-#gate.playing .g-world{will-change:transform}
 #gate.diving .cab{filter:none}
 
 /* ---------- the cabinet ---------- */
@@ -826,6 +832,58 @@ kbd{font-family:var(--body);font-weight:900;font-size:12px;padding:1px 7px;borde
 html:not(.rm) #gate.ask .g-hint{animation:tapPulse 1.8s ease-in-out infinite}
 @keyframes tapPulse{0%,100%{opacity:1}50%{opacity:.55}}
 
+/* ---------- the film: an editorial paper-collage arcade ----------
+   Clip 1 builds the cabinet on cream paper and holds on it; the title is real
+   type laid over the paper. The coin waits. Clip 2 starts on that same frame:
+   the cabinet jolts, the camera goes into its screen and the paper tears open
+   onto the arena; then the site irises open from the arena's centre.
+   On phones the 16:9 frame is a band 140vw tall on a continuous paper sheet.
+   If the clips can't load, the gate falls back to the CSS cabinet below. */
+#gate{--gfh:max(min(100vh, 140vw), 56.25vw);--gfw:calc(var(--gfh) * 16 / 9);--ink:#1d1b17;--paper:#efe6d3;--mustard:#c9a227}
+@supports (height:100svh){ #gate{--gfh:max(min(100svh, 140vw), 56.25vw)} }
+#gate .g-film{position:absolute;inset:0;z-index:1;display:none;overflow:hidden;pointer-events:none;background:var(--paper)}
+#gate.film .g-film,#gate.film-wait .g-film{display:block}
+#gate.film,#gate.film-wait{background:var(--paper)}
+#gate.film .g-room,#gate.film .g-world,#gate.film-wait .g-room,#gate.film-wait .g-world{visibility:hidden}
+#gate.film-wait .g-coin,#gate.film-wait .g-hint{opacity:0;pointer-events:none}
+.gf-paper{position:absolute;inset:0;background:url("intro/collage-paper.jpg") center/cover, url("https://d2ol7oe51mr4n9.cloudfront.net/user_3MpcSE8DrHQmOpuykCsTpK5MEe4/5baf0ec2-c89e-439c-b79b-ca2abe529759.jpg") center/cover, var(--paper)}
+.gf-frame{position:absolute;left:50%;top:50%;width:var(--gfw);height:var(--gfh);transform:translate(-50%, -50%)}
+.gf-frame > video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gf-v2{opacity:0}
+#gate.film-dive .gf-v2{opacity:1}
+.gf-slot{position:absolute;left:50.4%;top:71.5%;width:calc(var(--gfw) * 0.067);height:calc(var(--gfw) * 0.056);translate:-50% -50%;border-radius:6px;pointer-events:auto;cursor:pointer}
+.gf-slot.near{box-shadow:0 0 0 3px var(--ink), 0 0 0 7px var(--mustard)}
+/* the title: real type on the paper, left of the cabinet (above it on phones) */
+.gf-title{position:absolute;left:calc(50% - var(--gfw) * .4);top:calc(50% - var(--gfh) * .26);margin:0;max-width:calc(var(--gfw) * .22);color:var(--ink);opacity:0}
+.gf-title small{display:block;margin-bottom:.5em;font:900 clamp(11px, calc(var(--gfw) * .0085), 15px)/1 var(--body);letter-spacing:.24em;text-transform:uppercase;color:rgba(29,27,23,.7)}
+.gf-title b{display:block;font:400 clamp(34px, calc(var(--gfw) * .05), 92px)/.92 var(--display);letter-spacing:.005em}
+.gf-title b span{display:block}
+.gf-ul{display:block;width:88%;height:calc(var(--gfw) * .012);min-height:12px;margin-top:.35em;overflow:visible}
+.gf-ul path{stroke-dasharray:320;stroke-dashoffset:320}
+#gate.titled .gf-title{opacity:1;transition:opacity .2s}
+#gate.titled .gf-title small{animation:gfIn .5s var(--ease-out) both}
+#gate.titled .gf-title b{animation:gfIn .55s var(--ease-out) .08s both}
+#gate.titled .gf-ul path{animation:gfDraw .55s var(--ease-out) .32s forwards}
+#gate.film-dive .gf-title{opacity:0;transition:opacity .25s}
+@keyframes gfIn{from{opacity:0;transform:translateY(14px)}}
+@keyframes gfDraw{to{stroke-dashoffset:0}}
+@media (max-aspect-ratio: 4/5){
+  .gf-title{left:0;right:0;max-width:none;text-align:center;top:calc((100% - var(--gfh)) / 4);translate:0 -40%}
+  .gf-title b{font-size:clamp(30px, 9.5vw, 46px)}
+  .gf-title b span{display:inline}
+  .gf-ul{margin-inline:auto;width:70%}
+}
+/* the coin becomes a paper cutout to match */
+#gate.film .g-coin{border:4px solid #fff;color:var(--ink);text-shadow:none;
+  background:radial-gradient(circle, rgba(29,27,23,.2) 1.1px, transparent 1.5px) 0 0/6px 6px, var(--mustard);
+  box-shadow:0 0 0 2px var(--ink), 4px 6px 0 rgba(29,27,23,.22)}
+#gate.film .g-coin::after{border-color:rgba(201,162,39,.8)}
+#gate.film .g-hint{color:var(--ink);-webkit-text-stroke:0;font-size:clamp(16px, 2.2vw, 20px)}
+@media (min-aspect-ratio: 4/5){ #gate.film .g-hint{left:calc(50% - var(--gfw) * .4);right:auto;bottom:auto;top:calc(50% + var(--gfh) * .08);text-align:left} }
+#gate.film .g-hint small{color:rgba(29,27,23,.55)}
+#gate.film .sting-skip{color:var(--ink);border-color:rgba(29,27,23,.25);background:rgba(255,255,255,.45)}
+/* hand-off: the site irises open from the middle of the arena */
+.app.iris{position:relative;z-index:300;background:var(--bg)}
 #gate .g-flash{position:absolute;inset:0;z-index:7;background:radial-gradient(circle at 50% 50%, #ffffff 0%, #d8ebff 40%, #6cb8ff 100%);opacity:0;pointer-events:none}
 .sting-skip{position:absolute;right:var(--s4);top:calc(var(--s4) + env(safe-area-inset-top));z-index:9;min-height:44px;padding:0 var(--s4);border-radius:999px;border:2px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;font-weight:800;font-size:14px;transition:transform .16s var(--ease-out)}
 .sting-skip:active{transform:scale(.97)}
@@ -1099,6 +1157,15 @@ html:not(.js) body{padding-bottom:0}
 <!-- ================= INTRO: first visit only. Insert a coin, the arcade powers on, ASHER slams in ================= -->
 <div id="gate" role="dialog" aria-modal="true" aria-label="Intro: insert a coin to start">
   <div class="g-room" aria-hidden="true"></div>
+  <div class="g-film" aria-hidden="true">
+    <div class="gf-paper"></div>
+    <div class="gf-frame">
+      <video class="gf-v1" muted playsinline preload="auto"><source src="intro/collage-build-720.mp4" type="video/mp4" media="(max-width: 900px)"><source src="intro/collage-build.mp4" type="video/mp4"><source src="https://d2ol7oe51mr4n9.cloudfront.net/user_3MpcSE8DrHQmOpuykCsTpK5MEe4/57108e27-7747-4c96-969d-7a622ea4db0d.mp4" type="video/mp4" media="(max-width: 900px)"><source src="https://d2ol7oe51mr4n9.cloudfront.net/user_3MpcSE8DrHQmOpuykCsTpK5MEe4/d6d8f4f7-6eae-4453-9b39-d15d8cd4e6c3.mp4" type="video/mp4"></video>
+      <video class="gf-v2" muted playsinline preload="auto"><source src="intro/collage-dive-720.mp4" type="video/mp4" media="(max-width: 900px)"><source src="intro/collage-dive.mp4" type="video/mp4"><source src="https://d2ol7oe51mr4n9.cloudfront.net/user_3MpcSE8DrHQmOpuykCsTpK5MEe4/5dd01e66-f750-4b73-badd-9202527471fe.mp4" type="video/mp4" media="(max-width: 900px)"><source src="https://d2ol7oe51mr4n9.cloudfront.net/user_3MpcSE8DrHQmOpuykCsTpK5MEe4/8a33e2b4-d04b-4893-be44-5b4e70b8a88a.mp4" type="video/mp4"></video>
+      <span class="gf-slot" id="filmSlot"></span>
+    </div>
+    <p class="gf-title"><small>Welcome to</small><b><span>Asher&rsquo;s</span> <span>Arena</span></b><svg class="gf-ul" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 15 C 60 8, 120 20, 180 11 S 270 9, 296 13" fill="none" stroke="#c9a227" stroke-width="7" stroke-linecap="round"/></svg></p>
+  </div>
   <div class="g-world">
     <div class="cab" aria-hidden="true">
       <div class="cab-marquee"><span>ASHER</span></div>
@@ -2316,7 +2383,8 @@ function doReset(){
    ===================================================================== */
 const gate = $('#gate'), app = $('#app');
 const gWorld = $('#gate .g-world'), cab = $('#gate .cab'), crt = $('#gate .cab-crt');
-const coin = $('#gateCoin'), slot = $('#gateSlot'), led = $('#gateLed');
+const coin = $('#gateCoin'), cabSlot = $('#gateSlot'), filmSlot = $('#filmSlot'), led = $('#gateLed');
+let slot = cabSlot;   // the slot the coin aims for: the CSS cabinet's, or the one in the film
 let gateAnims = [], gateTimers = [], gateState = 'idle', autoCoinT = 0;
 const AUTO_COIN_MS = 3500;   // idle time before the coin inserts itself
 function later(fn, ms){ gateTimers.push(setTimeout(fn, ms)); }
@@ -2326,7 +2394,7 @@ const TL = {coinIn:.38, power:.7, crtOn:.95, boot:1.15, start:1.95, zoom:2.1, in
 function resetCabinet(){
   cab.classList.remove('on'); crt.classList.remove('on', 'boot');
   $('.pbtn.start', cab).classList.remove('lit');
-  slot.classList.remove('near', 'fed');
+  cabSlot.classList.remove('near', 'fed'); filmSlot.classList.remove('near');
   led.textContent = 'INSERT COIN'; led.classList.remove('credit');
   $('.crt-start', crt).textContent = 'PRESS START';
   coin.style.translate = ''; coin.classList.remove('held');
@@ -2336,17 +2404,118 @@ function placeCoin(){
   const s = slot.getBoundingClientRect(), g = gate.getBoundingClientRect(), w = coin.offsetWidth;
   const x = Math.min(g.width - w - 12, s.right - g.left + Math.max(40, w * .9));
   coin.style.left = x + 'px'; coin.style.top = (s.top - g.top + s.height / 2 - w / 2) + 'px';
+  if (slot === filmSlot){
+    // in the film the coin waits beside the cabinet, clear of its outline
+    const f = $('#gate .gf-frame').getBoundingClientRect();
+    coin.style.left = Math.min(g.width - w - 12, f.left - g.left + f.width * 0.655) + 'px';
+  }
 }
+/* ----- the film version of the intro ----- */
+const film = {v1:$('#gate .gf-v1'), v2:$('#gate .gf-v2'), ok:null, tried:false};
+const FILM = {askAt:2.8, rate1:1.25, rate2:1.2, titleAt:1.7, autoCoin:1100, handoff:4.85, iris:650};
+// clip 2's beats (seconds of real time after the coin is let go), so the synth score lands on the picture
+const FILM_TL = {coinIn:.3, power:.6, crtOn:1.1, boot:1.2, start:1.85, zoom:1.95, inside:2.7};
+function filmWanted(){
+  const c = navigator.connection;
+  return !reduce && !(c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ''))) && typeof film.v1.play === 'function';
+}
+function filmReady(ms){
+  if (film.ok !== null) return Promise.resolve(film.ok);
+  return new Promise(res => {
+    const v = film.v1;
+    const done = ok => { clearTimeout(t); v.removeEventListener('canplaythrough', yes); v.removeEventListener('error', no, true); film.ok = ok; res(ok); };
+    const yes = () => done(true), no = () => { if (!v.currentSrc || v.networkState === 3) done(false); };
+    const t = setTimeout(() => done(v.readyState >= 3), ms);
+    if (v.readyState >= 4) return done(true);
+    v.addEventListener('canplaythrough', yes); v.addEventListener('error', no, true);
+    v.load();
+  });
+}
+function startFilm(){
+  gateState = 'film'; gate.classList.add('film');
+  const v1 = film.v1; v1.currentTime = 0; v1.playbackRate = FILM.rate1;
+  film.v2.currentTime = 0; film.v2.load();
+  const toAsk = () => { if (gateState === 'film') askFilm(); };
+  v1.onended = toAsk;
+  // the build is done well before the clip ends: offer the coin then, while the paper keeps settling
+  v1.ontimeupdate = () => { if (v1.currentTime >= FILM.titleAt) gate.classList.add('titled'); if (v1.currentTime >= FILM.askAt) toAsk(); };
+  v1.play().catch(() => { if (v1.duration) v1.currentTime = v1.duration - .02; toAsk(); });
+}
+// a tap during the build fast-forwards it
+gate.addEventListener('pointerdown', e => {
+  if (gateState !== 'film' || e.target.closest('.sting-skip')) return;
+  film.v1.playbackRate = 4;
+});
+function askFilm(){
+  gateState = 'ask'; slot = filmSlot;
+  gate.classList.add('ask', 'titled');
+  requestAnimationFrame(placeCoin);
+  setTimeout(() => coin.focus({preventScroll:true}), 60);
+  clearTimeout(autoCoinT);
+  autoCoinT = setTimeout(() => { if (gateState === 'ask' && !drag) insertCoin(); }, FILM.autoCoin);
+}
+function playFilm(){
+  // the coin drops into the slot, turning edge-on; the film takes over as it goes in
+  const c = centre(coin), s = centre(slot), cur = coin.style.translate || '0px 0px';
+  const base = {x:c.x - (parseFloat(cur) || 0), y:c.y - (parseFloat(cur.split(' ')[1]) || 0)};
+  const tx = s.x - base.x, ty = s.y - base.y;
+  coin.style.translate = '';
+  gateAnims.push(coin.animate([
+    {translate:cur, scale:'1 1', opacity:1},
+    {translate:`${tx}px ${ty - 30}px`, scale:'.55 .9', opacity:1, offset:.6, easing:'cubic-bezier(.5,0,1,1)'},
+    {translate:`${tx}px ${ty}px`, scale:'.12 .8', opacity:1, offset:.88},
+    {translate:`${tx}px ${ty + 6}px`, scale:'.1 .5', opacity:0},
+  ], {duration:320, easing:'cubic-bezier(.3,0,.6,1)', fill:'forwards'}));
+  if (Snd.running()) Snd.play('intro', FILM_TL);
+  const v2 = film.v2; v2.playbackRate = FILM.rate2;
+  let handed = false;
+  const handoff = () => {
+    if (handed || gateState !== 'sting') return; handed = true;
+    const r = Math.hypot(innerWidth, innerHeight) / 2 + 20;
+    app.classList.add('enter', 'iris'); buzz(30);
+    const open = coin.animate ? app.animate([{clipPath:'circle(0px at 50% 50%)'}, {clipPath:`circle(${r}px at 50% 50%)`}],
+      {duration:FILM.iris, easing:'cubic-bezier(.65,0,.35,1)', fill:'forwards'}) : null;
+    if (open){ gateAnims.push(open); open.finished.then(() => { if (gateState === 'sting') finishGate(); }).catch(() => {}); }
+    else finishGate();
+  };
+  later(() => {
+    gate.classList.add('film-dive');
+    const watch = () => { if (gateState !== 'sting' || handed) return; if (v2.currentTime >= FILM.handoff) handoff(); else requestAnimationFrame(watch); };
+    v2.onended = handoff;
+    v2.play().then(() => requestAnimationFrame(watch)).catch(() => handoff());
+  }, 260);
+  later(() => { if (!handed && v2.currentTime < .1) handoff(); }, 7000);   // safety net if the clip stalls
+}
+function stopFilm(){
+  [film.v1, film.v2].forEach(v => { v.onended = null; v.ontimeupdate = null; try { v.pause(); } catch (e) {} });
+  slot = cabSlot;
+}
+
 function startGate(replay){
   gateAnims.forEach(a => a.cancel()); gateAnims = []; gateTimers.forEach(clearTimeout); gateTimers = [];
   gate.className = ''; resetCabinet();
   if (replay){ root.classList.add('show-gate'); app.classList.remove('enter'); }
-  gateState = 'ask'; gate.classList.add('ask');
+  stopFilm();
   const touch = matchMedia('(pointer: coarse)').matches;
   $('#gateHint').firstChild.textContent = touch ? 'Tap the coin to insert it' : 'Drag the coin into the slot';
+  clearTimeout(autoCoinT);
+  if (filmWanted()){
+    // the collage film when it loads in time; otherwise the CSS cabinet below
+    gateState = 'loading'; gate.classList.add('film-wait');
+    filmReady(film.tried ? 1 : 2500).then(ok => {
+      film.tried = true;
+      if (gateState !== 'loading') return;
+      gate.classList.remove('film-wait');
+      if (ok) startFilm(); else classicAsk();
+    });
+    return;
+  }
+  classicAsk();
+}
+function classicAsk(){
+  gateState = 'ask'; gate.classList.add('ask'); slot = cabSlot;
   requestAnimationFrame(placeCoin);
   setTimeout(() => coin.focus({preventScroll:true}), 60);
-  clearTimeout(autoCoinT);
   if (!reduce) autoCoinT = setTimeout(() => { if (gateState === 'ask' && !drag) insertCoin(); }, AUTO_COIN_MS);
 }
 addEventListener('resize', () => { if (gateState === 'ask') placeCoin(); });
@@ -2382,7 +2551,8 @@ const dropCoin = () => {
 coin.addEventListener('pointerup', dropCoin);
 coin.addEventListener('pointercancel', dropCoin);
 coin.addEventListener('click', e => { if (e.detail === 0) insertCoin(); });   // keyboard
-slot.addEventListener('click', () => insertCoin());
+cabSlot.addEventListener('click', () => insertCoin());
+filmSlot.addEventListener('click', () => insertCoin());
 
 function insertCoin(){
   if (gateState !== 'ask') return;
@@ -2391,6 +2561,7 @@ function insertCoin(){
   Snd.ensure(); Snd.unlock();
   gate.classList.remove('ask'); gate.classList.add('playing');
   if (reduce){ finishGate(); return; }
+  if (slot === filmSlot){ playFilm(); return; }
   // fly from wherever it is into the slot, turning edge-on as it drops in
   const c = centre(coin), s = centre(slot), cur = coin.style.translate || '0px 0px';
   const base = {x:c.x - (parseFloat(cur) || 0), y:c.y - (parseFloat(cur.split(' ')[1]) || 0)};
@@ -2428,24 +2599,29 @@ function playSting(){
     const b = $('.pbtn.start', cab); b.classList.add('lit'); $('.crt-start', crt).textContent = 'GET READY!';
     A($('i', b), [{translate:'0 0'}, {translate:'0 4px', offset:.3}, {translate:'0 0'}], {duration:240});
   }, S(TL.start));
-  // 5. the camera dives into the screen. The flash and the hand-off to the site hang off this
-  //    animation's own clock (not timers), so they stay in sync even if the page is busy.
+  // 5. the camera leans in toward the screen
+  const PUSH = S(TL.inside - TL.zoom), OPEN = 820;
   later(() => {
     const c = crt.getBoundingClientRect(), w = gWorld.getBoundingClientRect();
-    const s = Math.max(innerWidth / c.width, innerHeight / c.height) * 1.08;
-    const dur = S(TL.inside - TL.zoom) + 60;
+    const dx = innerWidth / 2 - (c.left + c.width / 2), dy = innerHeight / 2 - (c.top + c.height / 2);
     gWorld.style.transformOrigin = `${c.left - w.left + c.width / 2}px ${c.top - w.top + c.height / 2}px`;
     gate.classList.add('diving');
-    const dive = A(gWorld, [{transform:'translate(0,0) scale(1)'}, {transform:`translate(${innerWidth / 2 - (c.left + c.width / 2)}px, ${innerHeight / 2 - (c.top + c.height / 2)}px) scale(${s})`}],
-      {duration:dur, easing:'cubic-bezier(.45,.05,.55,.95)', fill:'forwards'});
-    // 6. through the glass: a quick blue-white flash peaking as the dive lands, then the arena builds in behind it
-    A($('#gate .g-flash'), [{opacity:0}, {opacity:.85, offset:.35}, {opacity:0}], {duration:360, delay:dur - 120, easing:'ease-out'});
-    dive.finished.then(() => {
-      if (gateState !== 'sting') return;
-      gWorld.style.opacity = '0'; gate.classList.add('lift'); app.classList.add('enter'); buzz(30);
-      later(finishGate, 460);
-    }).catch(() => {});
+    // it settles on the screen, so the screen's edges are exactly where the site opens from
+    A(gWorld, [{transform:'translate(0px, 0px) scale(1)'}, {transform:`translate(${dx}px, ${dy}px) scale(1.55)`}],
+      {duration:PUSH, easing:'cubic-bezier(.65,0,.35,1)', fill:'forwards'});
   }, S(TL.zoom));
+  // 6. the screen opens into the site: the arena is already inside the glass and grows to fill the window
+  later(() => {
+    const c = crt.getBoundingClientRect(), rad = Math.round(c.width * .07);
+    const from = `inset(${c.top.toFixed(1)}px ${(innerWidth - c.right).toFixed(1)}px ${(innerHeight - c.bottom).toFixed(1)}px ${c.left.toFixed(1)}px round ${rad}px)`;
+    app.classList.add('enter', 'portal'); buzz(30);
+    const open = A(app, [
+      {clipPath:from, opacity:0},
+      {clipPath:from, opacity:1, offset:.08},
+      {clipPath:'inset(0px 0px 0px 0px round 0px)', opacity:1},
+    ], {duration:OPEN, easing:'cubic-bezier(.45,0,.15,1)', fill:'forwards'});
+    open.finished.then(() => { if (gateState === 'sting') finishGate(); }).catch(() => {});
+  }, S(TL.inside));
   A($('#gate .g-room'), [{opacity:1}, {opacity:0}], {duration:400, delay:S(TL.zoom) + 200, fill:'forwards'});
   A($('#gate .g-hint'), [{opacity:1}, {opacity:0}], {duration:200, fill:'forwards'});
 }
@@ -2454,14 +2630,16 @@ function finishGate(){
   gateTimers.forEach(clearTimeout); gateTimers = [];
   gateAnims.forEach(a => a.cancel()); gateAnims = [];
   gateState = 'done'; drag = null;
+  stopFilm();
   store.set('arenaIntroSeen', '1');
   app.classList.add('enter');
   root.classList.remove('show-gate');
   gate.className = ''; resetCabinet(); gWorld.style.transformOrigin = ''; gWorld.style.opacity = '';
+  app.classList.remove('portal', 'iris');
   focusScreen();
 }
 function skipGate(){
-  if (gateState === 'ask' || gateState === 'sting'){ Snd.ensure(); Snd.unlock(); finishGate(); }
+  if (['ask', 'sting', 'film', 'loading'].includes(gateState)){ Snd.ensure(); Snd.unlock(); finishGate(); }
 }
 $('#stingSkip').addEventListener('click', e => { e.stopPropagation(); skipGate(); });
 addEventListener('keydown', e => {
