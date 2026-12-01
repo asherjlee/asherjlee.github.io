@@ -18,6 +18,8 @@
 <meta name="theme-color" content="#0b1230">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z' fill='%23ffd447' stroke='%230a0f24' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" as="image" href="assets/arena-wide.webp" media="(min-width:861px)">
+<link rel="preload" as="image" href="assets/arena-tall.webp" media="(max-width:860px)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800;900&display=swap">
@@ -203,6 +205,17 @@ h1,h2,h3,.btn,.ribbon,.display{
 .hero-tower.t1,.hero-tower.t2,.hero-tower.t3{display:none}
 .hero-tower.t4{right:4%;top:8%;width:76px;color:var(--red-2);opacity:.55}
 .sparks i{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px 2px rgba(255,212,71,.5);opacity:0}
+
+/* ---------- rendered arena art (added by JS once the image has loaded; without it the drawn field above stays) ---------- */
+#home.art .hero-field{transform:none;background:var(--bg) var(--arena) 50% 42% / cover no-repeat}
+#home.art .hero-field::after{
+  background:linear-gradient(90deg, rgba(8,14,40,.93) 0%, rgba(8,14,40,.84) 34%, rgba(8,14,40,.42) 62%, rgba(8,14,40,.3) 100%),
+             linear-gradient(180deg, rgba(8,14,40,.55), rgba(8,14,40,0) 30%, rgba(8,14,40,0) 78%, rgba(8,14,40,.6))}
+#home.art .river,#home.art .bridge,#home.art .hero-tower{display:none}
+@media (max-width:860px){
+  #home.art .hero-field{background-image:var(--arena-tall);background-position:50% 50%}
+  #home.art .hero-field::after{background:linear-gradient(180deg, rgba(8,14,40,.9), rgba(8,14,40,.5) 42%, rgba(8,14,40,.55) 62%, rgba(8,14,40,.93))}
+}
 
 .home{position:relative;z-index:1;height:100%;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center;gap:var(--s7);padding:var(--s7) 0 var(--s8)}
 .home-copy{display:flex;flex-direction:column;align-items:flex-start}
@@ -834,6 +847,35 @@ html.via-screen .app.enter #home .hero-deco{animation:none}
 #gate:not(.ask) .g-hint{opacity:0;transition:opacity .2s}
 html:not(.rm) #gate.ask .g-hint{animation:tapPulse 1.8s ease-in-out infinite}
 @keyframes tapPulse{0%,100%{opacity:1}50%{opacity:.55}}
+
+/* ---------- rendered cabinet and coin (classes added by JS once the images have loaded; the drawn cabinet above is the fallback) ---------- */
+#gate{--cw:min(calc(var(--w) * 1.42), 88vw)}
+html.art-wait #gate .cab,html.art-wait #gate .g-coin{opacity:0}
+#gate .cab,#gate .g-coin{transition:opacity .25s var(--ease-out)}
+.cab.art{display:block;width:var(--cw);aspect-ratio:1000 / 1339;background:var(--cab-img) center / 100% 100% no-repeat}
+.cab.art .cab-body,.cab.art .cab-bezel,.cab.art .cab-door,.cab.art .cab-plate{display:contents}
+.cab.art .cab-body::before,.cab.art .cab-body::after,.cab.art .cab-panel,.cab.art .cab-led,.cab.art .cab-price,.cab.art .cab-base{display:none}
+/* the name sits on the cabinet's blank sign and lights up at power-on */
+.cab.art .cab-marquee{position:absolute;left:21.5%;top:13.5%;width:57%;height:7.6%;margin:0;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}
+.cab.art .cab-marquee span{font-size:calc(var(--cw) * .078);letter-spacing:.1em;color:#16257a;-webkit-text-stroke:0;text-shadow:0 1px 0 rgba(255,255,255,.14), 0 -1px 0 rgba(0,0,0,.4);transition:color .2s, text-shadow .2s}
+.cab.art.on .cab-marquee{background:none;box-shadow:none;animation:mFlick .8s linear both}
+.cab.art.on .cab-marquee span{color:#ffe07a;text-shadow:0 2px 0 #7a4c00, 0 0 calc(var(--cw) * .045) rgba(255,212,71,.75)}
+/* the live screen sits exactly on the cabinet's glass */
+.cab.art .cab-crt{position:absolute;left:24.1%;top:26.35%;width:51.4%;height:25%;aspect-ratio:auto;border-radius:calc(var(--cw) * .042)}
+.cab.art .crt-idle{font-size:calc(var(--cw) * .042)}
+.cab.art .crt-boot{font-size:calc(var(--cw) * .0245)}
+/* the joystick ball stands in front of the glass, so it is drawn again over the live screen */
+.cab.art::after{content:"";position:absolute;z-index:6;left:27.7%;top:49.07%;width:10.2%;height:7.47%;border-radius:50%;pointer-events:none;
+  background:var(--cab-img) 30.85% 53.03% / 980.4% 1338.7% no-repeat}
+/* the hit area sits on the cabinet's own coin slot */
+.cab.art .cab-slot{position:absolute;left:46.6%;top:73.9%;width:6.6%;height:9.2%;border:0;border-radius:calc(var(--cw) * .012);background:none;box-shadow:none;transition:box-shadow .2s var(--ease-out)}
+.cab.art .cab-slot i{display:none}
+.cab.art .cab-slot.near,.cab.art .cab-slot:focus-visible{box-shadow:0 0 0 3px var(--gold), 0 0 22px 6px rgba(255,212,71,.75)}
+.cab.art .cab-slot.fed{animation:slotFedArt .5s ease-out}
+@keyframes slotFedArt{30%{box-shadow:0 0 0 3px #fff3a8, 0 0 30px 12px rgba(255,212,71,.95)}}
+.cab.art + .cab-shadow{width:min(calc(var(--cw) * 1.25), 96vw);height:calc(var(--cw) * .1);margin-top:calc(var(--cw) * -.045)}
+#gate .g-coin.art{width:calc(var(--cw) * .17);height:calc(var(--cw) * .17);border:0;border-radius:50%;background:var(--coin-img) center / contain no-repeat;box-shadow:none;color:transparent;text-shadow:none;
+  filter:drop-shadow(0 6px 8px rgba(0,0,0,.55))}
 
 #gate .g-flash{position:absolute;inset:0;z-index:7;background:radial-gradient(circle at 50% 50%, #ffffff 0%, #d8ebff 40%, #6cb8ff 100%);opacity:0;pointer-events:none}
 .sting-skip{position:absolute;right:var(--s4);top:calc(var(--s4) + env(safe-area-inset-top));z-index:9;min-height:44px;padding:0 var(--s4);border-radius:999px;border:2px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;font-weight:800;font-size:14px;transition:transform .16s var(--ease-out)}
@@ -2329,6 +2371,27 @@ const coin = $('#gateCoin'), slot = $('#gateSlot'), led = $('#gateLed');
 let gateAnims = [], gateTimers = [], gateState = 'idle', autoCoinT = 0;
 const AUTO_COIN_MS = 3500;   // idle time before the coin inserts itself
 function later(fn, ms){ gateTimers.push(setTimeout(fn, ms)); }
+/* ----- rendered art: the cabinet, coin and arena are still images; everything that moves is code.
+   Each image is tried first and the drawn version stays if it can't load. ----- */
+const ART = 'assets/';
+const loadImg = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => (i.decode ? i.decode().then(ok, ok) : ok()); i.onerror = no; i.src = src; });
+let artReady = Promise.resolve(false);
+{
+  const tall = matchMedia('(max-width:860px)').matches, home = $('#home');
+  loadImg(ART + (tall ? 'arena-tall.webp' : 'arena-wide.webp')).then(() => {
+    home.style.setProperty('--arena', `url(${ART}arena-wide.webp)`); home.style.setProperty('--arena-tall', `url(${ART}arena-tall.webp)`);
+    home.classList.add('art');
+  }, () => {});
+  if (root.classList.contains('show-gate')) root.classList.add('art-wait');
+  const give = new Promise(r => setTimeout(() => r(false), 1500));
+  const got = Promise.all([loadImg(ART + 'cabinet.webp'), loadImg(ART + 'coin.webp')]).then(() => true, () => false);
+  got.then(yes => { if (!yes) return;
+    gate.style.setProperty('--cab-img', `url(${ART}cabinet.webp)`); gate.style.setProperty('--coin-img', `url(${ART}coin.webp)`);
+    cab.classList.add('art'); coin.classList.add('art'); if (gateState === 'ask') placeCoin(); });
+  artReady = Promise.race([got, give]);
+  artReady.then(() => { root.classList.remove('art-wait'); if (gateState === 'ask') placeCoin(); });
+}
+
 // timeline in seconds from the moment the coin is let go
 const TL = {coinIn:.38, power:.7, crtOn:.95, boot:1.15, start:1.95, tune:2.2, zoom:2.6, inside:3.25};
 
@@ -2343,7 +2406,9 @@ function resetCabinet(){
 // the coin floats just to the right of the slot
 function placeCoin(){
   const s = slot.getBoundingClientRect(), g = gate.getBoundingClientRect(), w = coin.offsetWidth;
-  const x = Math.min(g.width - w - 12, s.right - g.left + Math.max(40, w * .9));
+  const x = cab.classList.contains('art')
+    ? Math.min(g.width - w - 12, cab.getBoundingClientRect().right - g.left + 10)
+    : Math.min(g.width - w - 12, s.right - g.left + Math.max(40, w * .9));
   coin.style.left = x + 'px'; coin.style.top = (s.top - g.top + s.height / 2 - w / 2) + 'px';
 }
 function startGate(replay){
