@@ -860,26 +860,23 @@ html:not(.rm) #gate.ask .g-hint{animation:tapPulse 1.8s ease-in-out infinite}
 @keyframes tapPulse{0%,100%{opacity:1}50%{opacity:.55}}
 
 /* ---------- rendered cabinet and coin (classes added by JS once the images have loaded; the drawn cabinet above is the fallback) ---------- */
-#gate{--cw:min(calc(var(--w) * 1.42), 88vw)}
+#gate{--cw:min(calc(var(--w) * 1.24), 84vw)}
 html.art-wait #gate .cab,html.art-wait #gate .g-coin{opacity:0}
 #gate .cab,#gate .g-coin{transition:opacity .25s var(--ease-out)}
-.cab.art{display:block;width:var(--cw);aspect-ratio:1000 / 1339;background:var(--cab-img) center / 100% 100% no-repeat}
+.cab.art{display:block;width:var(--cw);aspect-ratio:769 / 1176;background:var(--cab-img) center / 100% 100% no-repeat}
 .cab.art .cab-body,.cab.art .cab-bezel,.cab.art .cab-door,.cab.art .cab-plate{display:contents}
 .cab.art .cab-body::before,.cab.art .cab-body::after,.cab.art .cab-panel,.cab.art .cab-led,.cab.art .cab-price,.cab.art .cab-base{display:none}
 /* the name sits on the cabinet's blank sign and lights up at power-on */
-.cab.art .cab-marquee{position:absolute;left:21.5%;top:13.5%;width:57%;height:7.6%;margin:0;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}
-.cab.art .cab-marquee span{font-size:calc(var(--cw) * .078);letter-spacing:.1em;color:#16257a;-webkit-text-stroke:0;text-shadow:0 1px 0 rgba(255,255,255,.14), 0 -1px 0 rgba(0,0,0,.4);transition:color .2s, text-shadow .2s}
+.cab.art .cab-marquee{position:absolute;left:6.1%;top:1.9%;width:87.8%;height:11.4%;margin:0;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}
+.cab.art .cab-marquee span{font-size:calc(var(--cw) * .1);letter-spacing:.1em;color:#2f86e6;-webkit-text-stroke:0;text-shadow:none;transition:color .2s}
 .cab.art.on .cab-marquee{background:none;box-shadow:none;animation:mFlick .8s linear both}
-.cab.art.on .cab-marquee span{color:#ffe07a;text-shadow:0 2px 0 #7a4c00, 0 0 calc(var(--cw) * .045) rgba(255,212,71,.75)}
+.cab.art.on .cab-marquee span{color:#fff;-webkit-text-stroke:calc(var(--cw) * .014) var(--ink);paint-order:stroke fill;text-shadow:0 calc(var(--cw) * .008) 0 var(--ink)}
 /* the live screen sits exactly on the cabinet's glass */
-.cab.art .cab-crt{position:absolute;left:24.1%;top:26.35%;width:51.4%;height:25%;aspect-ratio:auto;border-radius:calc(var(--cw) * .042)}
-.cab.art .crt-idle{font-size:calc(var(--cw) * .042)}
-.cab.art .crt-boot{font-size:calc(var(--cw) * .0245)}
-/* the joystick ball stands in front of the glass, so it is drawn again over the live screen */
-.cab.art::after{content:"";position:absolute;z-index:6;left:27.7%;top:49.07%;width:10.2%;height:7.47%;border-radius:50%;pointer-events:none;
-  background:var(--cab-img) 30.85% 53.03% / 980.4% 1338.7% no-repeat}
+.cab.art .cab-crt{position:absolute;left:19.9%;top:22.75%;width:60.2%;height:26.5%;aspect-ratio:auto;border-radius:calc(var(--cw) * .045)}
+.cab.art .crt-idle{font-size:calc(var(--cw) * .05)}
+.cab.art .crt-boot{font-size:calc(var(--cw) * .029)}
 /* the hit area sits on the cabinet's own coin slot */
-.cab.art .cab-slot{position:absolute;left:46.6%;top:73.9%;width:6.6%;height:9.2%;border:0;border-radius:calc(var(--cw) * .012);background:none;box-shadow:none;transition:box-shadow .2s var(--ease-out)}
+.cab.art .cab-slot{position:absolute;left:46.2%;top:77.2%;width:7.7%;height:10.4%;border:0;border-radius:calc(var(--cw) * .012);background:none;box-shadow:none;transition:box-shadow .2s var(--ease-out)}
 .cab.art .cab-slot i{display:none}
 .cab.art .cab-slot.near,.cab.art .cab-slot:focus-visible{box-shadow:0 0 0 3px var(--gold), 0 0 22px 6px rgba(255,212,71,.75)}
 .cab.art .cab-slot.fed{animation:slotFedArt .5s ease-out}
@@ -2395,10 +2392,10 @@ let artReady = Promise.resolve(false);
   }, () => {});
   if (root.classList.contains('show-gate')) root.classList.add('art-wait');
   const give = new Promise(r => setTimeout(() => r(false), 1500));
-  const got = Promise.all([loadImg(ART + 'cabinet.webp'), loadImg(ART + 'coin.webp')]).then(() => true, () => false);
+  const got = loadImg(ART + 'cabinet.webp').then(() => true, () => false);
   got.then(yes => { if (!yes) return;
-    gate.style.setProperty('--cab-img', `url(${ART}cabinet.webp)`); gate.style.setProperty('--coin-img', `url(${ART}coin.webp)`);
-    cab.classList.add('art'); coin.classList.add('art'); if (gateState === 'ask') placeCoin(); });
+    gate.style.setProperty('--cab-img', `url(${ART}cabinet.webp)`);
+    cab.classList.add('art'); if (gateState === 'ask') placeCoin(); });
   artReady = Promise.race([got, give]);
   artReady.then(() => { root.classList.remove('art-wait'); if (gateState === 'ask') placeCoin(); });
 }
