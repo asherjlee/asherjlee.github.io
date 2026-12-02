@@ -340,7 +340,7 @@ html:not(.rm) .road .tbadge{transition:background-color .3s, color .3s}
   transition:background-color .15s,color .15s,transform .14s var(--ease-out)}
 .tab:active{transform:scale(.97)}
 .tab[aria-pressed="true"]{background:linear-gradient(180deg,#ffe46b,#ffb21c);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink), 0 2px 0 var(--ink)}
-.deck{--cols:4;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:var(--s6) var(--s5);perspective:1000px;padding-top:var(--s2)}
+.deck{--cols:5;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:var(--s6) var(--s5);perspective:1000px;padding-top:var(--s2)}
 .ccard{
   --f1:#b5c8e3;--f2:#6f86a6;--a1:#3e5a8a;--a2:#1d3360;
   position:relative;display:flex;flex-direction:column;padding:6px;border-radius:var(--r2);border:3px solid var(--ink);
@@ -457,6 +457,8 @@ html:not(.rm) .c-spark path:nth-child(3){animation-delay:1.6s}
 .status.soon{background:#3a4a78;color:#eef2ff}
 .shot{width:100%;height:auto;border-radius:var(--r1);border:3px solid var(--ink);margin-bottom:var(--s4)}
 .proj-links{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s2)}
+.modal .proj-links{margin-top:0}
+.modal .proj-links .btn{flex:1 1 180px}
 
 /* Skills */
 .arsenal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5)}
@@ -726,9 +728,9 @@ kbd{font-family:var(--body);font-weight:900;font-size:12px;padding:1px 7px;borde
 .hold:active{transform:scale(.97)}
 .set-note{margin-top:var(--s3);font-size:13px;color:var(--muted)}
 
-.toast{position:fixed;left:50%;top:calc(var(--hud-h) + var(--s3));z-index:160;display:flex;align-items:center;gap:var(--s3);width:max-content;max-width:calc(100% - 24px);
+.toast{position:fixed;left:50%;bottom:calc(var(--tab-h) + env(safe-area-inset-bottom) + var(--s3));z-index:160;display:flex;align-items:center;gap:var(--s3);width:max-content;max-width:calc(100% - 24px);
   padding:var(--s3) var(--s5) var(--s3) var(--s3);border-radius:var(--r2);border:3px solid var(--ink);background:linear-gradient(180deg,#22489a,#163271);box-shadow:0 4px 0 var(--ink);
-  transform:translate(-50%,-24px);opacity:0;visibility:hidden;transition:.3s var(--ease-out);pointer-events:none}
+  transform:translate(-50%,24px);opacity:0;visibility:hidden;transition:.3s var(--ease-out);pointer-events:none}
 .toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
 .toast .crown{width:30px;height:28px;color:var(--gold);flex:none}
 .toast b{display:block;font-family:var(--display);font-weight:400;font-size:18px;line-height:1.1;-webkit-text-stroke:3.5px var(--ink);paint-order:stroke fill}
@@ -1467,7 +1469,7 @@ html:not(.js) body{padding-bottom:0}
     <div class="scr-body">
       <div class="pane" id="pChests">
 <div class="chests" id="chestEl">
-      <article style="--i:0" class="slot panel" data-tier="legendary" data-tier-name="Legendary Chest" data-when="Dec 2025 – Present">
+      <article style="--i:0" class="slot panel" data-tier="legendary" data-tier-name="Legendary Chest" data-when="Dec 2025 – Oct 2026">
         <div class="slot-stage" aria-hidden="true">
           <span class="slot-rays"></span>
           <div class="chest t-legendary"><span class="rays"></span>
@@ -1529,12 +1531,12 @@ html:not(.js) body{padding-bottom:0}
         <h3><button class="card-open" type="button">Clash Royale: C.H.A.O.S. Mode</button></h3>
         <p class="pitch">New game mode for a 662M-download mobile game</p>
         <p class="stack">C++ · JavaScript</p>
-          <div class="slot-foot"><span class="status dev">In development</span><span class="open-cta" aria-hidden="true">Open</span></div>
+          <div class="slot-foot"><span class="status live">Live</span><span class="open-cta" aria-hidden="true">Open</span></div>
         </div>
         <div class="card-details">
-          <p class="m-desc">Real-time strategy mobile game with 662 million downloads. I built and tested new game modes as a Software Engineer Intern at Supercell (Dec 2025 – Oct 2026).</p>
-          <ul><li>Developed C.H.A.O.S. mode using C++, building UI/UX features for new game modes</li><li>Beta-tested pre-release updates alongside Supercell developers, flagging balance issues and bugs</li></ul>
-          <div class="proj-links"><a class="btn btn-sm btn-gold" href="https://www.youtube.com/watch?v=LHdAOCbCwaI" target="_blank" rel="noopener">Watch on YouTube</a></div>
+          <p class="m-desc">A game mode for Clash Royale, the real-time strategy mobile game with 662 million downloads. I co-developed it as a Software Engineer Intern at Supercell (Dec 2025 – Oct 2026).</p>
+          <ul><li>Reached a 42.4% play rate and sustained 38.5% through its 2.0 relaunch</li><li>Engineered card modifiers in C++, including Goblin Barrel and Royal Delivery, reshaping core card behavior</li></ul>
+          <div class="proj-links"><a class="btn btn-sm btn-gold" href="https://www.youtube.com/watch?v=LHdAOCbCwaI" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ic-play"/></svg>Watch on YouTube</a></div>
         </div>
       </article>
       <article style="--i:1" class="slot panel" data-tier="magical" data-tier-name="Magical Chest" data-when="Summer 2026">
@@ -2681,12 +2683,14 @@ chestEl.addEventListener('click', e => {
   const show = () => {
     s._t.forEach(clearTimeout); delete s.dataset.busy;
     ch.classList.remove('opening'); ch.classList.add('opened');
+    const pl = $('.proj-links', s), links = pl ? pl.outerHTML : '';
     openModal(`
       <div class="m-head"><div class="chest t-${d.tier} opened" aria-hidden="true">${$('.chest-svg', s).outerHTML}</div>
         <div><span class="m-kicker">${d.tierName} · ${$('.tier', s).textContent}</span><h2 id="mTitle">${btn.textContent}</h2>${$('.status', s).outerHTML}</div>
       </div>
-      ${$('.card-details', s).innerHTML.replace(/<p class="stack-full">([\s\S]*?)<\/p>/, '')}
-      <div class="m-stats"><div><small>When</small><b>${d.when}</b></div><div><small>Stack</small><b>${($('.stack-full', s) || $('.stack', s)).textContent}</b></div></div>`, btn, ch);
+      ${$('.card-details', s).innerHTML.replace(/<p class="stack-full">([\s\S]*?)<\/p>/, '').replace(links, '')}
+      <div class="m-stats"><div><small>When</small><b>${d.when}</b></div><div><small>Stack</small><b>${($('.stack-full', s) || $('.stack', s)).textContent}</b></div></div>
+      ${links}`, btn, ch);
     earn('chest', 'Chest opened', 'Nice loot. Keep exploring.', ch);
   };
   if (reduce || s.dataset.busy){ if (!s._t) s._t = []; Snd.play('chestOpen'); show(); return; }
